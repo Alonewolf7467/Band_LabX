@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (desc && desc.configurable && desc.get && !desc.set) {
+            var currentFetch = window.fetch;
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: desc.enumerable,
+              get: function () {
+                return currentFetch;
+              },
+              set: function (fn) {
+                currentFetch = fn;
+              },
+            });
+          }
+        } catch (_) {
+          // Ignore non-configurable sandbox globals
+        }
+        window.addEventListener(
+          'error',
+          function (e) {
+            var src = (e && e.filename) || '';
+            var msg = (e && e.message) || '';
+            if (
+              src.indexOf('chrome-extension://') === 0 ||
+              src.indexOf('moz-extension://') === 0 ||
+              msg.indexOf('Cannot set property fetch of #<Window>') !== -1
+            ) {
+              e.preventDefault();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <title>BandLab_X — AI Hand-Gesture Virtual Instrument Studio</title>
+    <meta
+      name="description"
+      content="Play Guitar, Tabla, Drumsticks, Air Piano, and Handpan using real-time AI hand gestures, stereo neon visualization, hands-free glassmorphism controls, and full recording file management."
+    />
+    <meta property="og:title" content="BandLab_X — AI Hand-Gesture Virtual Instrument Studio" />
+    <meta
+      property="og:description"
+      content="Play Guitar, Tabla, Drumsticks, Air Piano, and Handpan using real-time AI hand gestures, stereo neon visualization, and hands-free glassmorphism controls."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#0B1217] text-[#F8FAFC] antialiased selection:bg-sky-400/30 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

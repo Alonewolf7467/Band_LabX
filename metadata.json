@@ -1,0 +1,10 @@
+{
+  "name": "Remix BandLab_X",
+  "description": "AI hand-gesture virtual instrument studio for Guitar, Tabla, Drumsticks, Air Piano, and Handpan with glassmorphism UI, stereo neon visualizer, recording file manager, and Python ML desktop suite.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
